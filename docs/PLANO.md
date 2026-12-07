@@ -39,7 +39,7 @@ O modelo do site assume "dois endpoints IP trocando pacotes". Isso não represen
 
 ### Restrição de licença
 
-O site não publica código-fonte nem licença, e este repositório (MIT) contém só o `LICENSE`. O plano abaixo é uma **implementação original**: reaproveita a ideia das três vistas, mas não o código, os textos nem a arte isométrica do site. Um fork só seria possível com autorização do autor.
+O site não publica código-fonte nem licença. Este projeto é uma **implementação original** sob licença MIT: reaproveita a ideia das três vistas sincronizadas e dá crédito ao site, mas não usa seu código, seus textos nem sua arte.
 
 ## 2. Modelo conceitual proposto
 
@@ -47,7 +47,7 @@ Cinco extensões ao modelo "pacote entre dois IPs":
 
 ### 2.1 Topologia em níveis
 
-A vista de rede passa a ser organizada pelos níveis do modelo Purdue, com zonas e conduítes da IEC 62443.
+A vista de rede é organizada pelos níveis do modelo Purdue, com zonas e conduítes da IEC 62443. Cada nível é um terraço isométrico; os quadros descem e sobem pelos enlaces que cruzam de um terraço para o outro.
 
 | Nível | Nós representados |
 |---|---|
@@ -182,9 +182,25 @@ Esboço de um evento de tradução:
 
 M0–M2 formam o produto mínimo: já respondem "como um dado de chão de fábrica chega à TI".
 
-## 7. Decisões em aberto
+## 7. Decisões tomadas
 
-1. **Implementação original ou fork autorizado** do projeto de referência (o plano assume original).
-2. **Estilo visual**: diagrama próprio em 2D por níveis (recomendado, combina com Purdue) ou isométrico.
-3. **Profundidade do OPC UA**: só binário sem segurança no início (recomendado) ou já com SecureChannel assinado e cifrado.
-4. **Prioridade entre fases 2, 3 e 4**, conforme o público: manufatura discreta, processo ou energia.
+| Decisão | Escolha |
+|---|---|
+| Origem do código | Implementação original, com crédito ao Protocol Explorer no rodapé e no README |
+| Estilo visual | Topologia em 2,5D: um terraço isométrico por nível Purdue, com identidade visual própria |
+| Segurança | Toda lição começa sem segurança. Uma opção global liga a variante segura e só então mostra as escolhas de criptografia |
+| Ordem das fases | Mantida: 1 → 2 → 3 → 4 → 5 |
+
+### Como a opção de segurança funciona
+
+- **Desligada (padrão):** a lição mostra o protocolo como ele é no fio, sem cifra.
+- **Ligada:** aparece um painel com versão do TLS, suíte de cifra, autenticação mútua e a vista (no fio ou decifrado). A lição é regerada com a escolha: porta, handshake, tamanho dos registros e o que um intruso consegue fazer mudam de acordo.
+- **Por lição:** cada lição declara se tem variante segura e qual mecanismo usa. Modbus TCP usa o Modbus/TCP Security (TLS na porta 802, papel no certificado do cliente). OPC UA usará SecureChannel; MQTT, TLS com autenticação do broker.
+- **Honestidade dos bytes:** estrutura, comprimentos e identificadores são reais. Aleatórios, chaves, assinaturas, certificados e bytes cifrados são valores de exemplo, marcados como tal na vista de bytes.
+
+## 8. Estado
+
+| Marco | Estado |
+|---|---|
+| M0 — Motor | Entregue: três vistas, player de passos, lição de Modbus TCP, opção de segurança com TLS 1.2/1.3 e sete suítes, testes de bytes |
+| M1 em diante | A fazer |
